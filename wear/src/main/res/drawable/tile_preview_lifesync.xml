@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="400dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+    <!-- Round dark watch face background -->
+    <path
+        android:fillColor="#080D11"
+        android:pathData="M200,0 A200,200 0 1,1 199.9,0 Z" />
+    <!-- Step progress ring track -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M200,24 A176,176 0 1,1 199.9,24 Z"
+        android:strokeWidth="14"
+        android:strokeColor="#1C2830" />
+    <!-- Progress arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M200,24 A176,176 0 0,1 352,288"
+        android:strokeWidth="14"
+        android:strokeColor="#2CE6C5"
+        android:strokeLineCap="round" />
+    <!-- Brand pulse icon -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M148,145 L178,145 L192,108 L208,180 L222,126 L234,145 L252,145"
+        android:strokeWidth="10"
+        android:strokeColor="#2CE6C5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Bottom metric card placeholder shapes -->
+    <path
+        android:fillColor="#131C24"
+        android:pathData="M90,224 L310,224 A24,24 0 0,1 334,248 L334,264 A24,24 0 0,1 310,288 L90,288 A24,24 0 0,1 66,264 L66,248 A24,24 0 0,1 90,224 Z" />
+    <path
+        android:fillColor="#2CE6C5"
+        android:pathData="M138,320 L262,320 A22,22 0 0,1 284,342 L284,342 A22,22 0 0,1 262,364 L138,364 A22,22 0 0,1 116,342 L116,342 A22,22 0 0,1 138,320 Z" />
+</vector>

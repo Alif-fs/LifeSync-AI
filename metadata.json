@@ -1,0 +1,6 @@
+{
+  "name": "LifeSync AI",
+  "description": "A native Android health ecosystem foundation featuring Material 3 light/dark themes, Bengali & English localization, Room local persistence, Firebase integration, and a Gemini-powered AI Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

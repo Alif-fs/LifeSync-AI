@@ -1,0 +1,281 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'al.29755555@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 50 &&
+        data.preferredLanguage in ['en', 'bn'] &&
+        data.themeMode in ['SYSTEM', 'LIGHT', 'DARK'] &&
+        data.unitSystem in ['METRIC', 'IMPERIAL'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHealthMetric(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.metricType in ['HEART_RATE', 'SPO2', 'SLEEP_HOURS', 'BLOOD_PRESSURE', 'WEIGHT_KG'] &&
+        data.value is number && data.value > 0 && data.value <= 500 &&
+        (!('secondaryValue' in data) || (data.secondaryValue is number && data.secondaryValue > 0 && data.secondaryValue <= 300)) &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 20 &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+        data.source in ['PHONE_MANUAL', 'WEAR_OS', 'HEALTH_CONNECT'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNutritionLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.mealType in ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK', 'WATER'] &&
+        data.calories is number && data.calories >= 0 && data.calories <= 20000 &&
+        (!('proteinGrams' in data) || (data.proteinGrams is number && data.proteinGrams >= 0 && data.proteinGrams <= 500)) &&
+        (!('carbsGrams' in data) || (data.carbsGrams is number && data.carbsGrams >= 0 && data.carbsGrams <= 1000)) &&
+        (!('fatGrams' in data) || (data.fatGrams is number && data.fatGrams >= 0 && data.fatGrams <= 500)) &&
+        (!('fiberGrams' in data) || (data.fiberGrams is number && data.fiberGrams >= 0 && data.fiberGrams <= 500)) &&
+        (!('servingSize' in data) || (data.servingSize is string && data.servingSize.size() <= 120)) &&
+        (!('waterMl' in data) || (data.waterMl is number && data.waterMl >= 0 && data.waterMl <= 10000)) &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidActivityLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.activityType in ['WALKING', 'RUNNING', 'CYCLING', 'STRENGTH', 'YOGA', 'OTHER'] &&
+        data.durationMinutes is int && data.durationMinutes >= 1 && data.durationMinutes <= 1440 &&
+        (!('steps' in data) || (data.steps is int && data.steps >= 0 && data.steps <= 200000)) &&
+        (!('distanceKm' in data) || (data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 500)) &&
+        (!('caloriesBurned' in data) || (data.caloriesBurned is number && data.caloriesBurned >= 0 && data.caloriesBurned <= 15000)) &&
+        data.source in ['PHONE_MANUAL', 'WEAR_OS', 'HEALTH_CONNECT'] &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSscCustomMcq(data) {
+      return data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+        data.subjectId is string && data.subjectId.size() >= 1 && data.subjectId.size() <= 32 &&
+        data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 40 &&
+        data.questionEn is string && data.questionEn.size() >= 3 && data.questionEn.size() <= 400 &&
+        data.questionBn is string && data.questionBn.size() >= 3 && data.questionBn.size() <= 400 &&
+        data.optionsEn is list && data.optionsEn.size() == 4 &&
+        data.optionsBn is list && data.optionsBn.size() == 4 &&
+        data.correctIndex is int && data.correctIndex >= 0 && data.correctIndex <= 3 &&
+        data.explanationEn is string && data.explanationEn.size() <= 500 &&
+        data.explanationBn is string && data.explanationBn.size() <= 500 &&
+        data.difficulty in ['EASY', 'MEDIUM', 'HARD'] &&
+        data.board in ['ALL', 'DHAKA', 'RAJSHAHI', 'CHATTOGRAM', 'CUMILLA', 'JASHORE', 'SYLHET', 'BARISHAL', 'DINAJPUR', 'MYMENSINGH'] &&
+        (!('boardYear' in data) || (data.boardYear is int && data.boardYear >= 2015 && data.boardYear <= 2030)) &&
+        data.isHighYield is bool &&
+        data.detailedNoteEn is string && data.detailedNoteEn.size() <= 500 &&
+        data.detailedNoteBn is string && data.detailedNoteBn.size() <= 500 &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSscCustomNews(data) {
+      return data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+        data.category in ['SYLLABUS', 'MARKS_FORMAT', 'SUBJECT_CHANGE', 'RESULT_INFO'] &&
+        data.badgeEn is string && data.badgeEn.size() >= 1 && data.badgeEn.size() <= 30 &&
+        data.badgeBn is string && data.badgeBn.size() >= 1 && data.badgeBn.size() <= 40 &&
+        data.titleEn is string && data.titleEn.size() >= 3 && data.titleEn.size() <= 140 &&
+        data.titleBn is string && data.titleBn.size() >= 3 && data.titleBn.size() <= 180 &&
+        data.summaryEn is string && data.summaryEn.size() >= 3 && data.summaryEn.size() <= 600 &&
+        data.summaryBn is string && data.summaryBn.size() >= 3 && data.summaryBn.size() <= 800 &&
+        data.actionTipEn is string && data.actionTipEn.size() <= 300 &&
+        data.actionTipBn is string && data.actionTipBn.size() <= 400 &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAppAdminConfig(data) {
+      return data.maintenanceMode is bool &&
+        data.maintenanceTitleEn is string && data.maintenanceTitleEn.size() >= 1 && data.maintenanceTitleEn.size() <= 80 &&
+        data.maintenanceTitleBn is string && data.maintenanceTitleBn.size() <= 100 &&
+        data.maintenanceMessageEn is string && data.maintenanceMessageEn.size() <= 320 &&
+        data.maintenanceMessageBn is string && data.maintenanceMessageBn.size() <= 420 &&
+        data.disabledModules is list && data.disabledModules.size() <= 16 &&
+        data.announcementEnabled is bool &&
+        data.announcementPriority in ['INFO', 'UPDATE', 'ALERT'] &&
+        data.announcementTitleEn is string && data.announcementTitleEn.size() <= 100 &&
+        data.announcementTitleBn is string && data.announcementTitleBn.size() <= 120 &&
+        data.announcementMessageEn is string && data.announcementMessageEn.size() <= 400 &&
+        data.announcementMessageBn is string && data.announcementMessageBn.size() <= 500 &&
+        data.latestVersionCode is int && data.latestVersionCode >= 1 && data.latestVersionCode <= 9999 &&
+        data.latestVersionName is string && data.latestVersionName.size() >= 1 && data.latestVersionName.size() <= 24 &&
+        data.releaseNoteEn is string && data.releaseNoteEn.size() <= 400 &&
+        data.releaseNoteBn is string && data.releaseNoteBn.size() <= 500 &&
+        data.promptUpdate is bool &&
+        data.customFlagsJson is string && data.customFlagsJson.size() <= 8000 &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'preferredLanguage', 'themeMode', 'unitSystem', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'preferredLanguage', 'themeMode', 'unitSystem', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'themeMode', 'unitSystem', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /health_metrics/{metricId} {
+        allow get: if isOwner(userId) && isValidId(metricId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(metricId) &&
+          incoming().keys().hasAll(['userId', 'metricType', 'value', 'unit', 'source', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'metricType', 'value', 'secondaryValue', 'unit', 'note', 'source', 'createdAt', 'updatedAt']) &&
+          isValidHealthMetric(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(metricId) &&
+          isValidHealthMetric(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().metricType == existing().metricType &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['value', 'secondaryValue', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(metricId);
+      }
+
+      match /nutrition_logs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(logId) &&
+          incoming().keys().hasAll(['userId', 'title', 'mealType', 'calories', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'mealType', 'calories', 'proteinGrams', 'carbsGrams', 'fatGrams', 'fiberGrams', 'servingSize', 'waterMl', 'note', 'createdAt', 'updatedAt']) &&
+          isValidNutritionLog(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(logId) &&
+          isValidNutritionLog(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'mealType', 'calories', 'proteinGrams', 'carbsGrams', 'fatGrams', 'fiberGrams', 'servingSize', 'waterMl', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+
+      match /activity_logs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(logId) &&
+          incoming().keys().hasAll(['userId', 'title', 'activityType', 'durationMinutes', 'source', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'activityType', 'durationMinutes', 'steps', 'distanceKm', 'caloriesBurned', 'source', 'note', 'createdAt', 'updatedAt']) &&
+          isValidActivityLog(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(logId) &&
+          isValidActivityLog(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'activityType', 'durationMinutes', 'steps', 'distanceKm', 'caloriesBurned', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+    }
+
+    match /ssc_custom_mcqs/{mcqId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isAdmin() &&
+        isValidId(mcqId) &&
+        incoming().keys().hasOnly([
+          'id', 'subjectId', 'chapterId', 'questionEn', 'questionBn',
+          'optionsEn', 'optionsBn', 'correctIndex', 'explanationEn', 'explanationBn',
+          'difficulty', 'board', 'boardYear', 'isHighYield',
+          'detailedNoteEn', 'detailedNoteBn', 'updatedBy', 'updatedAt'
+        ]) &&
+        isValidSscCustomMcq(incoming()) &&
+        incoming().id == mcqId;
+      allow delete: if isAdmin() && isValidId(mcqId);
+    }
+
+    match /ssc_custom_news/{newsId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isAdmin() &&
+        isValidId(newsId) &&
+        incoming().keys().hasOnly([
+          'id', 'category', 'badgeEn', 'badgeBn', 'titleEn', 'titleBn',
+          'summaryEn', 'summaryBn', 'actionTipEn', 'actionTipBn',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        isValidSscCustomNews(incoming()) &&
+        incoming().id == newsId;
+      allow delete: if isAdmin() && isValidId(newsId);
+    }
+
+    match /app_admin_config/{configId} {
+      allow get: if isSignedIn() && configId == 'global';
+      allow list: if false;
+      allow create, update: if isAdmin() &&
+        configId == 'global' &&
+        incoming().keys().hasOnly([
+          'maintenanceMode', 'maintenanceTitleEn', 'maintenanceTitleBn',
+          'maintenanceMessageEn', 'maintenanceMessageBn',
+          'disabledModules',
+          'announcementEnabled', 'announcementPriority',
+          'announcementTitleEn', 'announcementTitleBn',
+          'announcementMessageEn', 'announcementMessageBn',
+          'latestVersionCode', 'latestVersionName',
+          'releaseNoteEn', 'releaseNoteBn', 'promptUpdate',
+          'customFlagsJson', 'updatedBy', 'updatedAt'
+        ]) &&
+        isValidAppAdminConfig(incoming());
+      allow delete: if false;
+    }
+  }
+}

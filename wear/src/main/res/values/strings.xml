@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">LifeSync</string>
+    <string name="tile_label">LifeSync Summary</string>
+    <string name="tile_description">Steps, latest heart rate, and hydration from LifeSync AI.</string>
+    <string name="tile_open_app">Open</string>
+
+    <!-- Common -->
+    <string name="no_data_dash">—</string>
+    <string name="label_offline">Offline</string>
+    <string name="label_connected">Connected</string>
+    <string name="label_checking">Checking…</string>
+    <string name="label_syncing">Syncing…</string>
+    <string name="label_synced">Synced</string>
+    <string name="label_pending">Pending</string>
+    <string name="label_failed">Retry needed</string>
+    <string name="label_unavailable">Unavailable</string>
+    <string name="label_supported">Supported</string>
+    <string name="label_not_supported">Not supported on this watch</string>
+    <string name="action_grant_permission">Grant</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_sync_now">Sync now</string>
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_end">End</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Screens -->
+    <string name="nav_home">LifeSync</string>
+    <string name="nav_heart_rate">Heart Rate</string>
+    <string name="nav_steps">Steps</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_sleep">Sleep</string>
+    <string name="nav_hydration">Hydration</string>
+    <string name="nav_device_sync">Device Sync</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">Watch Companion</string>
+    <string name="home_queued_fmt">%1$d queued</string>
+    <string name="home_all_synced">All synced</string>
+    <string name="home_steps_goal_fmt">%1$d / %2$d</string>
+    <string name="home_bpm_fmt">%1$d bpm</string>
+    <string name="home_water_fmt">%1$d ml</string>
+
+    <!-- Heart Rate -->
+    <string name="hr_permission_needed">Body sensor access needed for heart rate.</string>
+    <string name="hr_unsupported">This watch does not report heart rate measurement support.</string>
+    <string name="hr_measuring">Measuring…</string>
+    <string name="hr_measure_now">Measure</string>
+    <string name="hr_stop_measuring">Stop</string>
+    <string name="hr_no_reading">No reading recorded yet. Tap Measure to check.</string>
+    <string name="hr_recent_readings">Recent</string>
+    <string name="hr_status_acquiring">Acquiring signal…</string>
+    <string name="hr_status_unavailable">Sensor unavailable or off wrist</string>
+    <string name="hr_timeout_msg">Stopped automatically to save battery.</string>
+    <string name="hr_saved_msg">Reading saved offline</string>
+
+    <!-- Steps -->
+    <string name="steps_permission_needed">Activity recognition permission needed for step tracking.</string>
+    <string name="steps_unsupported">Passive daily steps are not supported on this watch.</string>
+    <string name="steps_daily_goal_fmt">Goal: %1$d</string>
+    <string name="steps_passive_label">Passive tracking</string>
+    <string name="steps_passive_on">Battery-safe active</string>
+    <string name="steps_passive_off">Off</string>
+    <string name="steps_no_records">No step updates received yet.</string>
+    <string name="steps_recent">History</string>
+
+    <!-- Activity -->
+    <string name="activity_permission_needed">Grant activity and sensor permissions to track workouts.</string>
+    <string name="activity_hs_unavailable">Health Services exercise tracking unavailable on this device.</string>
+    <string name="activity_no_supported_types">No supported exercise types detected.</string>
+    <string name="activity_choose_workout">Start workout</string>
+    <string name="activity_active_label">Active session</string>
+    <string name="activity_paused_label">Paused</string>
+    <string name="activity_saved_label">Saved offline &amp; queued</string>
+    <string name="activity_history">Recent sessions</string>
+    <string name="activity_none_recorded">No sessions recorded yet.</string>
+
+    <!-- Sleep -->
+    <string name="sleep_no_data">No sleep summary synced yet.</string>
+    <string name="sleep_no_data_hint">Sleep sessions arrive when detected or synced from your phone.</string>
+    <string name="sleep_deep">Deep</string>
+    <string name="sleep_light">Light</string>
+    <string name="sleep_rem">REM</string>
+    <string name="sleep_awake">Awake</string>
+    <string name="sleep_source_fmt">Source: %1$s</string>
+
+    <!-- Hydration -->
+    <string name="hydration_goal_fmt">%1$d / %2$d ml</string>
+    <string name="hydration_add_150">+150 ml</string>
+    <string name="hydration_add_250">+250 ml</string>
+    <string name="hydration_add_500">+500 ml</string>
+    <string name="hydration_today_log">Today</string>
+    <string name="hydration_empty">No water logged today.</string>
+
+    <!-- Device Sync -->
+    <string name="sync_phone_status">Phone</string>
+    <string name="sync_phone_disconnected">Not reachable</string>
+    <string name="sync_queue_title">Sync queue</string>
+    <string name="sync_pending_fmt">Pending: %1$d</string>
+    <string name="sync_failed_fmt">Failed: %1$d</string>
+    <string name="sync_last_fmt">Last sync: %1$s</string>
+    <string name="sync_never">Never</string>
+    <string name="sync_theme_title">Theme</string>
+    <string name="sync_theme_dark">Dark</string>
+    <string name="sync_theme_light">Light</string>
+    <string name="sync_capabilities">Sensors</string>
+    <string name="sync_cap_hr">HR Measure</string>
+    <string name="sync_cap_steps">Daily Steps</string>
+    <string name="sync_cap_passive_hr">Passive HR</string>
+    <string name="sync_cap_sleep_state">Activity State</string>
+    <string name="sync_cap_workouts">Workouts</string>
+    <string name="sync_app_id">App ID</string>
+    <string name="sync_retry_failed">Retry failed</string>
+</resources>

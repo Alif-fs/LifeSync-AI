@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated LifeSync AI user preferences and display metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name (1-50 chars)." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "bn"], "description": "UI language preference." },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"], "description": "Theme preference." },
+        "unitSystem": { "type": "string", "enum": ["METRIC", "IMPERIAL"], "description": "Measurement units preference." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "themeMode", "unitSystem", "createdAt", "updatedAt"]
+    },
+    "HealthMetric": {
+      "title": "Health Metric",
+      "description": "User-recorded or wearable-synced biometric health measurement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "metricType": { "type": "string", "enum": ["HEART_RATE", "SPO2", "SLEEP_HOURS", "BLOOD_PRESSURE", "WEIGHT_KG"] },
+        "value": { "type": "number", "description": "Primary numeric measurement." },
+        "secondaryValue": { "type": "number", "description": "Optional diastolic value for blood pressure." },
+        "unit": { "type": "string", "description": "Measurement unit label." },
+        "note": { "type": "string", "description": "Optional user note (max 200 chars)." },
+        "source": { "type": "string", "enum": ["PHONE_MANUAL", "WEAR_OS", "HEALTH_CONNECT"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "metricType", "value", "unit", "source", "createdAt", "updatedAt"]
+    },
+    "NutritionLog": {
+      "title": "Nutrition Log",
+      "description": "User-logged meal, macronutrient, or hydration entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Meal or drink name (1-80 chars)." },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK", "WATER"] },
+        "calories": { "type": "number", "description": "Logged calories (0-20000 kcal)." },
+        "proteinGrams": { "type": "number", "description": "Optional protein in grams." },
+        "carbsGrams": { "type": "number", "description": "Optional carbs in grams." },
+        "fatGrams": { "type": "number", "description": "Optional fat in grams." },
+        "waterMl": { "type": "number", "description": "Optional water volume in milliliters." },
+        "note": { "type": "string", "description": "Optional note (max 200 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "mealType", "calories", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "User-logged or future Wear OS synced activity session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Activity session title (1-80 chars)." },
+        "activityType": { "type": "string", "enum": ["WALKING", "RUNNING", "CYCLING", "STRENGTH", "YOGA", "OTHER"] },
+        "durationMinutes": { "type": "integer", "description": "Session duration in minutes (1-1440)." },
+        "steps": { "type": "integer", "description": "Optional logged step count." },
+        "distanceKm": { "type": "number", "description": "Optional distance in kilometers." },
+        "caloriesBurned": { "type": "number", "description": "Optional estimated calories burned." },
+        "source": { "type": "string", "enum": ["PHONE_MANUAL", "WEAR_OS", "HEALTH_CONNECT"] },
+        "note": { "type": "string", "description": "Optional note (max 200 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "activityType", "durationMinutes", "source", "createdAt", "updatedAt"]
+    },
+    "SscCustomMcq": {
+      "title": "SSC Custom MCQ",
+      "description": "Admin-published bilingual MCQ synced into the SSC 2027 Study Hub.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "questionEn": { "type": "string" },
+        "questionBn": { "type": "string" },
+        "optionsEn": { "type": "array" },
+        "optionsBn": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanationEn": { "type": "string" },
+        "explanationBn": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["EASY", "MEDIUM", "HARD"] },
+        "board": { "type": "string" },
+        "boardYear": { "type": "integer" },
+        "isHighYield": { "type": "boolean" },
+        "detailedNoteEn": { "type": "string" },
+        "detailedNoteBn": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subjectId", "chapterId", "questionEn", "questionBn", "optionsEn", "optionsBn", "correctIndex", "difficulty", "board", "isHighYield", "updatedBy", "updatedAt"]
+    },
+    "SscCustomNews": {
+      "title": "SSC Custom News",
+      "description": "Admin-published SSC 2027 news notice or syllabus update.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "enum": ["SYLLABUS", "MARKS_FORMAT", "SUBJECT_CHANGE", "RESULT_INFO"] },
+        "badgeEn": { "type": "string" },
+        "badgeBn": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "summaryBn": { "type": "string" },
+        "actionTipEn": { "type": "string" },
+        "actionTipBn": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "badgeEn", "badgeBn", "titleEn", "titleBn", "summaryEn", "summaryBn", "updatedBy", "updatedAt"]
+    },
+    "AppAdminConfig": {
+      "title": "AppAdminConfig",
+      "description": "Global whole-app remote controls including module toggles, maintenance mode, announcements, APK release prompts, and extensible custom feature flags.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceTitleEn": { "type": "string" },
+        "maintenanceTitleBn": { "type": "string" },
+        "maintenanceMessageEn": { "type": "string" },
+        "maintenanceMessageBn": { "type": "string" },
+        "disabledModules": { "type": "array", "items": { "type": "string" } },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementPriority": { "type": "string", "enum": ["INFO", "UPDATE", "ALERT"] },
+        "announcementTitleEn": { "type": "string" },
+        "announcementTitleBn": { "type": "string" },
+        "announcementMessageEn": { "type": "string" },
+        "announcementMessageBn": { "type": "string" },
+        "latestVersionCode": { "type": "integer" },
+        "latestVersionName": { "type": "string" },
+        "releaseNoteEn": { "type": "string" },
+        "releaseNoteBn": { "type": "string" },
+        "promptUpdate": { "type": "boolean" },
+        "customFlagsJson": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maintenanceMode", "disabledModules", "announcementEnabled", "announcementPriority", "latestVersionCode", "latestVersionName", "promptUpdate", "customFlagsJson", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences scoped by authenticated UID."
+    },
+    "/users/{userId}/health_metrics/{metricId}": {
+      "schema": { "$ref": "#/entities/HealthMetric" },
+      "description": "Private user health vital measurements."
+    },
+    "/users/{userId}/nutrition_logs/{logId}": {
+      "schema": { "$ref": "#/entities/NutritionLog" },
+      "description": "Private user nutrition and hydration logs."
+    },
+    "/users/{userId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Private user activity and workout sessions."
+    },
+    "/ssc_custom_mcqs/{mcqId}": {
+      "schema": { "$ref": "#/entities/SscCustomMcq" },
+      "description": "Admin-managed SSC 2027 MCQs readable by signed-in users."
+    },
+    "/ssc_custom_news/{newsId}": {
+      "schema": { "$ref": "#/entities/SscCustomNews" },
+      "description": "Admin-managed SSC 2027 news updates readable by signed-in users."
+    },
+    "/app_admin_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppAdminConfig" },
+      "description": "Global whole-app remote controls (singleton doc: global). Readable by signed-in users, writable only by verified Admin."
+    }
+  }
+}
